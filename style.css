@@ -239,20 +239,20 @@ body {
 }
 
 .sol-3d {
-    width: 60vh;
-    height: 60vh;
+    width: 45vh;
+    height: 45vh;
     max-width: 600px;
     outline: none;
-    /* Se elimina el drop-shadow porque causa lag masivo en WebGL y bordes cuadrados */
 }
 
 /* Resto de planetas */
 .planeta-container {
-    flex: 1;
+    width: 100%;
+    height: 35vh;
+    max-height: 400px;
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
 }
 
 .planeta-3d {
@@ -266,18 +266,19 @@ body {
 
 /* ===== TARJETAS GLASSMORPHISM ===== */
 .tarjeta-foto {
-    flex: 1;
     background: var(--glass-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border);
     box-shadow: 0 8px 32px 0 var(--glass-glow);
-    padding: 2rem;
+    padding: 1.2rem;
     border-radius: 20px;
     max-width: 500px;
     width: 100%;
     position: relative;
     overflow: hidden;
+    max-height: 45vh;
+    overflow-y: auto;
 }
 
 .foto-placeholder {
@@ -332,12 +333,30 @@ body {
         flex-direction: row-reverse;
     }
 
-    .planeta-3d {
-        width: 450px;
-        height: 450px;
+    .planeta-container {
+        width: 50%;
+        height: 60vh;
     }
     
-    .tarjeta-foto p {
-        font-size: 1.25rem;
+    .sol-3d {
+        width: 60vh;
+        height: 60vh;
     }
+
+    .tarjeta-foto {
+        width: 45%;
+        padding: 2rem;
+        max-height: 80vh;
+    }
+}
+
+/* ===== BOTÓN DE MUTE ===== */
+#btn-mutear {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 0.5rem 1rem;
+    font-size: 1.5rem;
+    display: none; /* Se mostrará con JS */
 }

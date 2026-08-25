@@ -209,12 +209,22 @@ function mostrarSol() {
 
     // Iniciar la música de fondo (Esperón - Meteora)
     const bgMusic = new Audio("assets/Esperón - Meteora (SPOTISAVER).mp3");
-    bgMusic.loop = true;
+    bgMusic.loop = false; // Solo se reproduce una vez
     bgMusic.volume = 0; // Inicia silenciada para hacer fade-in
     bgMusic.play().catch(e => console.log("Audio de fondo bloqueado", e));
+    
+    // Subir el volumen suavemente hasta un nivel muy bajo (0.08) para que sea música de fondo relajante
+    gsap.to(bgMusic, { volume: 0.08, duration: 4, ease: "power2.inOut" });
 
-    // Subir el volumen suavemente hasta un nivel bajo (0.15) para que sea música de fondo relajante
-    gsap.to(bgMusic, { volume: 0.1, duration: 4, ease: "power2.inOut" });
+    // Mostrar y configurar el botón de mute
+    const btnMutear = document.getElementById("btn-mutear");
+    btnMutear.style.display = "block";
+    gsap.fromTo(btnMutear, { opacity: 0 }, { opacity: 1, duration: 1 });
+    
+    btnMutear.addEventListener("click", () => {
+        bgMusic.muted = !bgMusic.muted;
+        btnMutear.textContent = bgMusic.muted ? "🔇" : "🔊";
+    });
 
     // Revelar la sección completa del Sol
     gsap.set(solSlide, { opacity: 1, visibility: "visible" });
