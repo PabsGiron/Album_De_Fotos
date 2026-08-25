@@ -1,0 +1,343 @@
+/* ===== VARIABLES Y RESET ===== */
+:root {
+    --bg-color-start: #050510;
+    --bg-color-end: #000000;
+    --text-color: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-glow: rgba(255, 255, 255, 0.02);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+model-viewer {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    --poster-color: transparent !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: radial-gradient(circle at center, var(--bg-color-start) 0%, var(--bg-color-end) 100%);
+    background-attachment: fixed;
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden; /* Bloqueamos el scroll permanentemente */
+    width: 100vw;
+    height: 100vh;
+}
+
+/* ===== CANVAS DE ESTRELLAS Y BIG BANG ===== */
+#espacio-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1; /* Detrás del texto pero delante del fondo css */
+    pointer-events: none;
+}
+
+/* ===== BIG BANG OVERLAY ===== */
+#big-bang-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== BOTÓN Y TÍTULO DE PORTADA (BIG BANG) ===== */
+.btn-cristal {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    color: white;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 400;
+    padding: 1.5rem 3rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-cristal:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+    box-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.2);
+}
+
+.titulo-portada {
+    position: absolute;
+    top: 15%;
+    text-align: center;
+    z-index: 10;
+    width: 100%;
+    animation: flotarTitulo 6s ease-in-out infinite;
+}
+
+@keyframes flotarTitulo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.titulo-portada h1 {
+    font-size: 4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #fff, #a2d2ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 15px rgba(0,0,0,0.8));
+}
+
+.titulo-portada p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: #e0e0e0;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+}
+
+#btn-comenzar-viaje {
+    position: absolute;
+    bottom: 12%;
+    z-index: 10;
+    animation: latido 3s ease-in-out infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.3); }
+}
+
+/* ===== UI DE NAVEGACIÓN (VIAJE) ===== */
+.navegacion-espacial {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn-viaje {
+    background: transparent;
+    border: none;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+.btn-viaje:hover:not(:disabled) {
+    opacity: 1;
+    transform: scale(1.05);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.btn-viaje:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.flecha {
+    font-size: 1.2rem;
+}
+
+.indicador-viaje {
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a2d2ff;
+    padding: 0 1rem;
+    border-left: 1px solid rgba(255,255,255,0.2);
+    border-right: 1px solid rgba(255,255,255,0.2);
+    min-width: 120px;
+    text-align: center;
+}
+
+
+/* ===== CONTENEDORES DE SLIDES ===== */
+.universo-slides {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: 5;
+    perspective: 1000px;
+}
+
+.planeta-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2rem;
+    
+    /* Ocultos por defecto, GSAP los revelará */
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.planeta-slide.slide-activa {
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.planeta-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* El Sol (Slide inicial) */
+.sol-wrapper {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.sol-3d {
+    width: 60vh;
+    height: 60vh;
+    max-width: 600px;
+    outline: none;
+    /* Se elimina el drop-shadow porque causa lag masivo en WebGL y bordes cuadrados */
+}
+
+/* Resto de planetas */
+.planeta-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.planeta-3d {
+    width: 350px;
+    height: 350px;
+    max-width: 100%;
+    background-color: transparent;
+    outline: none;
+    /* Se elimina el drop-shadow porque causa lag masivo en WebGL y bordes cuadrados */
+}
+
+/* ===== TARJETAS GLASSMORPHISM ===== */
+.tarjeta-foto {
+    flex: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 var(--glass-glow);
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.foto-placeholder {
+    width: 100%;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    background: rgba(0,0,0,0.3);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-placeholder img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+.recomendacion {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 0.5rem;
+    font-size: 0.85rem;
+    text-align: center;
+    color: #ffd166;
+    backdrop-filter: blur(5px);
+}
+
+.tarjeta-foto p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    font-weight: 300;
+    color: #f8f9fa;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.5);
+    font-style: italic;
+}
+
+/* ===== MEDIA QUERIES (DESKTOP Y TABLETS) ===== */
+@media (min-width: 768px) {
+    .planeta-wrapper {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 5rem;
+    }
+    
+    .planeta-wrapper.reverse {
+        flex-direction: row-reverse;
+    }
+
+    .planeta-3d {
+        width: 450px;
+        height: 450px;
+    }
+    
+    .tarjeta-foto p {
+        font-size: 1.25rem;
+    }
+}

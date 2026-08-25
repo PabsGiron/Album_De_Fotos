@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album de Nuestra Historia</title>
+    <meta name="description" content="Un viaje a través de nuestro universo. Álbum de fotos interactivo.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Google Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animación inicial del Big Bang -->
+    <!-- Pantalla negra inicial para esperar interacción del usuario (Requerido para Audio) -->
+    <div id="big-bang-overlay">
+        <button id="btn-iniciar" class="btn-cristal">Iniciar la secuencia</button>
+    </div>
+    
+    <!-- Flash blanco para impacto de explosión -->
+    <div id="white-flash" style="position: fixed; top:0; left:0; width:100vw; height:100vh; background:white; z-index:9998; opacity:0; pointer-events:none;"></div>
+
+    <!-- Fondo espacial dinámico (Canvas) -->
+    <canvas id="espacio-canvas"></canvas>
+
+    <!-- UI de Navegación Espacial (Flotante) -->
+    <nav class="navegacion-espacial" id="nav-ui" style="display: none;">
+        <button id="btn-prev" class="btn-viaje" disabled>
+            <span class="flecha">←</span> Destino Anterior
+        </button>
+        <div class="indicador-viaje">
+            <span id="destino-actual">El Sol</span>
+        </div>
+        <button id="btn-next" class="btn-viaje">
+            Siguiente Destino <span class="flecha">→</span>
+        </button>
+    </nav>
+
+    <!-- Contenedor de Slides (Viaje Espacial) -->
+    <main class="universo-slides">
+
+        <!-- Slide 0: Portada Principal (El Sol) -->
+        <section class="planeta-slide slide-activa" id="slide-0" data-nombre="Inicio">
+            <div class="titulo-portada" style="opacity: 0;">
+                <h1>Para ti Amorcito</h1>
+                <p>El comienzo de todo lo nuestro</p>
+            </div>
+            
+            <div class="planeta-wrapper" style="justify-content: center;">
+                <div class="planeta-container">
+                    <!-- Solo cargará cuando sea necesario (Lazy) -->
+                    <model-viewer data-src="assets/sol.glb" poster="assets/sol.png" alt="El Sol" class="planeta-3d sol-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+            </div>
+
+            <button id="btn-comenzar-viaje" class="btn-cristal" style="opacity: 0; pointer-events: none;">Comenzar el Viaje</button>
+        </section>
+
+        <!-- Slide 1: Mercurio -->
+        <section class="planeta-slide" id="slide-1" data-nombre="Mercurio">
+            <div class="planeta-wrapper">
+                <div class="planeta-container">
+                    <model-viewer data-src="assets/mercurio.glb" poster="assets/mercurio.png" alt="Mercurio 3D" class="planeta-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="foto-placeholder">
+                        <img src="assets/mercurio.jpeg" alt="Nuestros inicios">
+                    </div>
+                    <p>"Esta fue nuestra primera foto en una salida que aunque no fue solo nosotros de igual manera la pasamos bien"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Venus -->
+        <section class="planeta-slide" id="slide-2" data-nombre="Venus">
+            <div class="planeta-wrapper reverse">
+                <div class="planeta-container">
+                    <model-viewer data-src="assets/venus.glb" poster="assets/venus.png" alt="Venus 3D" class="planeta-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="foto-placeholder">
+                        <img src="assets/venus.jpeg" alt="Momentos cálidos">
+                    </div>
+                    <p>"Haber pasado este dia juntos, comiendo las cosas que nos gusta a los 2 me hizo sentir tanta pasion por lo que tenemos, igual que lo que representa venus."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: La Tierra -->
+        <section class="planeta-slide" id="slide-3" data-nombre="La Tierra">
+            <div class="planeta-wrapper">
+                <div class="planeta-container">
+                    <model-viewer data-src="assets/tierra.glb" poster="assets/tierra.png" alt="La Tierra 3D" class="planeta-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="foto-placeholder">
+                        <img src="assets/tierra.jpeg" alt="Nuestro hogar">
+                    </div>
+                    <p>"No hubo momento en el cual me senti tan feliz como el dia donde por fin formalizamos nuestra relacion, y esta foto representa el sentimiento que
+                        tenemos los 2 y fue el dia donde obtuve algo que representa tanto como la tierra, Un Hogar."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Marte -->
+        <section class="planeta-slide" id="slide-4" data-nombre="Marte">
+            <div class="planeta-wrapper reverse">
+                <div class="planeta-container">
+                    <model-viewer data-src="assets/marte.glb" poster="assets/marte.png" alt="Marte 3D" class="planeta-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="foto-placeholder">
+                        <img src="assets/marte.jpeg" alt="Aventuras">
+                    </div>
+                    <p>"Salir contigo es bueno, pero salir contigo a ver cosas que salen de nuestra rutina es lo que mas hace especial nuestro amor, (y sentir todo lo que me estuviste haciendo tambien fue interesante JAJAJA.)"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Júpiter -->
+        <section class="planeta-slide" id="slide-5" data-nombre="Júpiter">
+            <div class="planeta-wrapper">
+                <div class="planeta-container">
+                    <model-viewer data-src="assets/jupiter.glb" poster="assets/jupiter.png" alt="Júpiter 3D" class="planeta-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="foto-placeholder">
+                        <img src="assets/jupiter.jpeg" alt="Crecimiento">
+                    </div>
+                    <p>"Nuestro amor es como Jupiter, gigantesto y magestuoso y creeme, este dia fue de los momentos en los que mejor senti estar contigo, justamente la primera vez que salimos combinados."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Saturno -->
+        <section class="planeta-slide" id="slide-6" data-nombre="Saturno">
+            <div class="planeta-wrapper reverse">
+                <div class="planeta-container">
+                    <model-viewer data-src="assets/saturno.glb" poster="assets/saturno.png" alt="Saturno 3D" class="planeta-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="foto-placeholder">
+                        <img src="assets/saturno.jpeg" alt="Arte y lujos">
+                    </div>
+                    <p>"Si el universo es arte, tu eres una obra maestra, y esta foto representa tan bien eso, lo bien que nos veiamos y aunque hubieron ciertas comparaciones
+                        EJEM, esta fue la primera foto en la que mas preciosos salimos."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Urano -->
+        <section class="planeta-slide" id="slide-7" data-nombre="Urano">
+            <div class="planeta-wrapper">
+                <div class="planeta-container">
+                    <model-viewer data-src="assets/urano.glb" poster="assets/urano.png" alt="Urano 3D" class="planeta-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="foto-placeholder">
+                        <img src="assets/urano.jpeg" alt="Locuras juntos">
+                    </div>
+                    <p>"Amo que nuestro mundo gire a su propio ritmo y nuestras locuras y risas son mi lenguaje
+                        favorito, reirnos de las cosas que dijimos en ese momento son de las cosas por las que mas te amo."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Neptuno -->
+        <section class="planeta-slide" id="slide-8" data-nombre="Neptuno">
+            <div class="planeta-wrapper reverse">
+                <div class="planeta-container">
+                    <model-viewer data-src="assets/neptuno.glb" poster="assets/neptuno.png" alt="Neptuno 3D" class="planeta-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="foto-placeholder">
+                        <img src="assets/neptuno.jpeg" alt="Profundidad">
+                    </div>
+                    <p>"No hay un límite para lo profundo que es este sentimiento. Contigo, el futuro es un océano
+                        entero por descubrir y esas miraditas que nos tiramos ya daban a entender hacia a donde ibamos, como disfrutabamos pasar tiempos juntos."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Plutón -->
+        <section class="planeta-slide" id="slide-9" data-nombre="Plutón">
+            <div class="planeta-wrapper">
+                <div class="planeta-container">
+                    <model-viewer data-src="assets/pluton.glb" poster="assets/pluton.png" alt="Plutón 3D" class="planeta-3d" auto-rotate camera-controls disable-zoom disable-pan></model-viewer>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="foto-placeholder">
+                        <img src="assets/pluton.jpeg" alt="Pequeños detalles">
+                    </div>
+                    <p>"Son esos detalles pequeños los que hacen que este viaje sea lo mejor de mi vida y haber visto esta pelicula esa vez fue de las cosas que mas disfrutamos hacer juntos."</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- GSAP desde CDN (No necesitamos ScrollTrigger ya que usaremos navegación por clicks) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
